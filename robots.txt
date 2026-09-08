@@ -4,4 +4,4 @@ Disallow: /404.html
 User-agent: *
 Allow: /
 
-Sitemap: http://thegriffinlegends.com/sitemap.xml
+Sitemap: https://thegriffinlegends.com/sitemap.xml
