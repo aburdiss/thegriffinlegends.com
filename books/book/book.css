@@ -15,6 +15,10 @@
   }
 }
 
+.button.back.book-back {
+  margin-bottom: 0;
+}
+
 .book {
   display: flex;
   flex-direction: column;
