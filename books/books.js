@@ -11,15 +11,8 @@ let QUERY = encodeURIComponent(`*[_type in ["${PAGE_NAME}", "book"]]{
   _type == "book" => {
     _type,
     title,
+    slug,
     "author": author->name,
-    description,
-    isbn,
-    purchaseOptions,
-    reviews[] {
-      name,
-      url,
-      "imageUrl": image.asset->url
-    },
     "imageUrl": image.asset->url
   }
 }`);
@@ -68,67 +61,19 @@ fetch(URL)
   .catch((err) => console.error(err));
 
 function createBookNode(bookData) {
-  const sectionNode = document.createElement('section');
+  const sectionNode = document.createElement('a');
   sectionNode.classList.add('book');
-  sectionNode.classList.add('overlay');
-  sectionNode.id = formatSlug(bookData.title);
-  const description = document.createElement('div');
-  sanityBlockContent(description, bookData.description);
+  sectionNode.id = bookData.slug.current;
+  sectionNode.href = `./book#${bookData.slug.current}`;
   const innerHtml = `
-<div class="image-container">
   <img
     src="${bookData.imageUrl}"
     alt="${bookData.title} Cover"
   />
-</div>
-<div class="text-container">
-  <h2>${bookData.title}</h2>
-  <div class="author">
-    by <a href="../about#${formatSlug(bookData.author)}" rel="author">${
-      bookData.author
-    }</a>
-  </div>
-  <div class="isbn">ISBN ${bookData.isbn}</div>
-  ${description.outerHTML}
-  <div class="links">
-    ${
-      bookData.purchaseOptions
-        ? bookData.purchaseOptions
-            ?.map(function (purchaseOption) {
-              const link = `<a class="button" href="${purchaseOption.url.trim()}">${
-                purchaseOption.title
-              }</a>`;
-              return link;
-            })
-            .reduce(function (acc, cur) {
-              return acc + cur;
-            }, '')
-        : 'There are currently no purchase options'
-    }
-  </div>
-  <h3 class="reviews-heading">Reviews for ${bookData.title}</h3>
-  <div class="reviews">
-     ${
-       bookData.reviews
-         ? bookData.reviews
-             ?.map(function (review) {
-               const imageReview = !!review.imageUrl;
-               const link = `<a class="${
-                 !imageReview ? 'button' : ''
-               }" href="${review.url.trim()}">${
-                 imageReview
-                   ? `<img src="${review.imageUrl}" alt="${review.name}" />`
-                   : review.name
-               }</a>`;
-               return link;
-             })
-             .reduce(function (acc, cur) {
-               return acc + cur;
-             }, '')
-         : 'There are currently no reviews.'
-     }
-  </div>
-</div>`;
+  <div class="overlay">
+    <h2 class="title">${bookData.title}</h2>
+    <div class="author">${bookData.author}</div>
+  </div>`;
   sectionNode.innerHTML = innerHtml;
   return sectionNode;
 }
