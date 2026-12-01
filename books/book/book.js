@@ -32,6 +32,28 @@ fetch(URL)
       booksContainer.innerHTML = '';
     } else {
       booksContainer.innerHTML = '';
+
+      const metaTitle = `${book.title} | The Griffin Legends`;
+
+      document.title = metaTitle;
+      // Open Graph meta tag (e.g., og:title)
+      const ogTitle = document.querySelector('meta[property="og:title"]');
+      if (ogTitle) {
+        ogTitle.setAttribute('content', metaTitle);
+      }
+      const ogSiteName = document.querySelector(
+        'meta[property="og:site_name"]',
+      );
+      if (ogSiteName) {
+        ogSiteName.setAttribute('content', metaTitle);
+      }
+      const twitterTitle = document.querySelector(
+        'meta[property="twitter:title"]',
+      );
+      if (twitterTitle) {
+        twitterTitle.setAttribute('content', metaTitle);
+      }
+
       const bookNode = createBookNode(book);
       booksContainer.appendChild(bookNode);
     }
